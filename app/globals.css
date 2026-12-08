@@ -1,0 +1,20 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { color-scheme: dark; }
+body { @apply bg-ink text-ivory font-sans antialiased; min-height: 100vh; overflow-x: clip;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(214,168,79,.16), transparent 60%),
+    radial-gradient(700px 500px at -10% 40%, rgba(242,210,139,.07), transparent 60%); }
+@layer components {
+  .glass { @apply rounded-2xl border border-champagne/15 bg-white/[0.05] backdrop-blur-xl;
+    box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 20px 50px -20px rgba(0,0,0,.7); }
+  .glass-strong { @apply rounded-2xl border border-champagne/25 bg-white/[0.09] backdrop-blur-2xl;
+    box-shadow: 0 1px 0 rgba(255,255,255,.1) inset, 0 30px 70px -25px rgba(0,0,0,.8); }
+  .btn { @apply inline-flex whitespace-nowrap items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne disabled:opacity-60; }
+  .btn-gold { @apply btn bg-gold text-ink hover:bg-champagne; }
+  .btn-ghost { @apply btn border border-champagne/30 text-ivory hover:bg-white/10; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-ivory placeholder:text-white/35 outline-none transition focus:border-gold; }
+  .label { @apply mb-1.5 block text-xs font-medium text-white/60; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .7s ease-out both; }
