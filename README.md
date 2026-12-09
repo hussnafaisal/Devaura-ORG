@@ -4,4 +4,4 @@
 3. Copy .env.example to .env.local and fill URL + anon key.
 4. npm install && npm run dev
 5. Sign up once, then in SQL Editor: update public.profiles set role='super_admin' where email='YOU@EMAIL';
-6. Deploy: push to GitHub, import in Vercel, add the same 2 env vars.
+6. Deploy (Netlify): push to GitHub > Netlify "Import from Git" (NOT drag and drop). Leave Publish directory EMPTY. Add the env vars from .env.example. Then Supabase > Auth > URL Configuration: set Site URL to your Netlify URL.

@@ -1,17 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Menu } from "lucide-react";
 
 export function Logo() {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-2">
-      <Image
-        src="/devaura-mark.png"
-        alt=""
-        width={36}
-        height={36}
-        className="h-8 w-8 rounded-lg object-cover sm:h-9 sm:w-9"
-      />
+      <span className="grid h-8 w-8 place-items-center rounded-xl bg-gold font-display text-base font-bold text-ink sm:h-9 sm:w-9 sm:text-lg">D</span>
       <span className="font-display text-sm font-semibold leading-none tracking-wide sm:text-lg">DEVAURA <span className="text-gold">CREATIVE</span></span>
     </Link>
   );

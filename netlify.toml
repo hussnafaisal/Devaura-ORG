@@ -1,5 +1,12 @@
+# Netlify: build the Next.js app with the official runtime.
+# IMPORTANT: In Netlify > Site configuration > Build & deploy > "Publish directory"
+# must be EMPTY (do not set "out", "build", "dist" or ".next" by hand).
 [build]
   command = "npm run build"
 
 [build.environment]
   NODE_VERSION = "20"
+  NPM_FLAGS = "--include=dev"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

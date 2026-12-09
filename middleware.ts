@@ -7,7 +7,12 @@ export async function middleware(req: NextRequest) {
   let res = NextResponse.next({ request: req });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return res;
+  const isProtected = PROTECTED.some((p) => req.nextUrl.pathname.startsWith(p));
+  // Fail CLOSED: if env vars are missing, never let anyone into protected areas.
+  if (!url || !key) {
+    if (isProtected) return new NextResponse("Server is not configured.", { status: 503 });
+    return res;
+  }
   const sb = createServerClient(url, key, {
     cookies: {
       getAll: () => req.cookies.getAll(),
@@ -19,7 +24,7 @@ export async function middleware(req: NextRequest) {
     },
   });
   const { data: { user } } = await sb.auth.getUser();
-  if (!user && PROTECTED.some((p) => req.nextUrl.pathname.startsWith(p))) {
+  if (!user && isProtected) {
     const u = req.nextUrl.clone(); u.pathname = "/login";
     return NextResponse.redirect(u);
   }
